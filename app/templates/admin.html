@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin · StreamBox{% endblock %}
+{% block content %}
+<form class="card" id="upload" data-csrf="{{ csrf }}" data-max="{{ max_mb }}">
+  <h1>Upload a movie or song</h1>
+  <p class="muted">MP4, WEBM, MP3, M4A, OGG or WAV, up to {{ max_mb }} MB. Free space: {{ "%.1f"|format(free_gb) }} GB.</p>
+  <label>Title <input name="title" required maxlength="120"></label>
+  <label>Genre <input name="genre" maxlength="40"></label>
+  <label>Description <textarea name="description" maxlength="500" rows="3"></textarea></label>
+  <label>Media file <input name="file" type="file" required accept=".mp4,.webm,.mp3,.m4a,.ogg,.wav"></label>
+  <label>Poster (optional, up to 5 MB) <input name="poster" type="file" accept=".jpg,.jpeg,.png,.webp"></label>
+  <button>Upload</button>
+  <progress value="0" max="100" hidden></progress>
+  <p id="status" role="status"></p>
+</form>
+
+<h2>Library ({{ items|length }})</h2>
+<table>
+  <tr><th>Title</th><th>Type</th><th>Size</th><th></th></tr>
+  {% for item in items %}
+  <tr>
+    <td><a href="/watch/{{ item.id }}">{{ item.title }}</a></td>
+    <td>{{ item.kind }}</td>
+    <td>{{ "%.1f"|format(item.size / 1048576) }} MB</td>
+    <td>
+      <form method="post" action="/admin/delete/{{ item.id }}" class="delete">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button class="link">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<script src="/static/admin.js"></script>
+{% endblock %}

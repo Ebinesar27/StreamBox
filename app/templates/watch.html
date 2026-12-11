@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · StreamBox{% endblock %}
+{% block content %}
+<div class="player">
+  {% if item.kind == "movie" %}
+  <video src="/stream/{{ item.id }}" controls autoplay playsinline {% if item.poster %}poster="/poster/{{ item.id }}"{% endif %}></video>
+  {% else %}
+  {% if item.poster %}<img src="/poster/{{ item.id }}" alt="">{% endif %}
+  <audio src="/stream/{{ item.id }}" controls autoplay></audio>
+  {% endif %}
+  <h1>{{ item.title }}</h1>
+  <p class="muted">{{ item.genre }}</p>
+  <p>{{ item.description }}</p>
+</div>
+{% endblock %}

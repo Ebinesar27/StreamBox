@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{% if featured %}
+<section class="hero {{ featured.kind }}" {% if featured.poster %}style="--bg:url('/poster/{{ featured.id }}')"{% endif %}>
+  <h1>{{ featured.title }}</h1>
+  <p>{{ featured.description }}</p>
+  <a class="button" href="/watch/{{ featured.id }}">▶ Play</a>
+</section>
+{% endif %}
+{% for heading, items in rows %}
+  {% if items %}
+  <h2>{{ heading }}</h2>
+  <div class="row">
+    {% for item in items %}
+    <a class="tile {{ item.kind }}" href="/watch/{{ item.id }}">
+      {% if item.poster %}<img src="/poster/{{ item.id }}" alt="" loading="lazy">
+      {% else %}<div class="blank">{{ "🎬" if item.kind == "movie" else "🎵" }}</div>{% endif %}
+      <strong>{{ item.title }}</strong>
+      <small>{{ item.genre }}</small>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endfor %}
+{% if not rows[0][1] and not rows[1][1] %}
+<p class="empty">{{ "No matches." if q else "Nothing to play yet." }}</p>
+{% endif %}
+{% endblock %}
